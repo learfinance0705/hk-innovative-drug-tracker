@@ -3,6 +3,7 @@ const EMBEDDED_DATA_KEY = "HK_INNOVATIVE_DRUG_CALENDAR_2026";
 const HK_TIME_ZONE = "Asia/Hong_Kong";
 const DAY_MS = 24 * 60 * 60 * 1000;
 const BROAD_PRECISIONS = new Set(["year", "half", "quarter", "month", "month_range", "mid_year", "month_period", "multi_period"]);
+const COMPANY_BOARD_PRIORITY = ["康方生物", "亚盛医药", "康诺亚", "基石药业"];
 
 const state = {
   data: null,
@@ -351,7 +352,7 @@ function renderCompanyBoard() {
       events: events.sort(compareEventsForFocus),
       next: events.sort(compareEventsForFocus)[0],
     }))
-    .sort((a, b) => compareEventsForFocus(a.next, b.next));
+    .sort(compareCompanyGroups);
 
   if (!groups.length) {
     elements.companyBoard.innerHTML = `<article class="empty-state"><strong>公司面板为空</strong><span>当前筛选没有公司事件。</span></article>`;
@@ -452,6 +453,20 @@ function syncPriorityPanelHeight() {
   }
 
   elements.priorityPanel.style.height = `${targetHeight}px`;
+}
+
+function compareCompanyGroups(a, b) {
+  const priorityA = companyBoardPriorityRank(a.company);
+  const priorityB = companyBoardPriorityRank(b.company);
+  if (priorityA !== priorityB) {
+    return priorityA - priorityB;
+  }
+  return compareEventsForFocus(a.next, b.next);
+}
+
+function companyBoardPriorityRank(company) {
+  const index = COMPANY_BOARD_PRIORITY.indexOf(company);
+  return index === -1 ? Number.POSITIVE_INFINITY : index;
 }
 
 function renderThemes() {
