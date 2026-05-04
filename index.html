@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>港股创新药关键时点跟踪台</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="title-block">
+          <p class="kicker">HK Innovative Drug Catalyst Tracker</p>
+          <h1 id="app-title">港股创新药 2026 关键时点跟踪台</h1>
+          <p id="document-meta" class="subcopy">正在加载 Word 文档结构化数据...</p>
+        </div>
+        <aside class="clock-panel" aria-label="实时日期">
+          <span>香港时间</span>
+          <strong id="live-clock">--</strong>
+          <div id="next-focus" class="next-focus">
+            <strong>正在计算下一节点</strong>
+            <span>加载后自动更新</span>
+          </div>
+        </aside>
+      </header>
+
+      <main>
+        <section class="command-surface" aria-label="筛选和总览">
+          <div id="metric-grid" class="metric-grid"></div>
+          <div class="control-bar">
+            <label class="field search-field">
+              <span>搜索</span>
+              <input id="search-input" type="search" placeholder="公司、药物、靶点、适应症、会议" />
+            </label>
+            <label class="field">
+              <span>公司</span>
+              <select id="company-filter">
+                <option value="all">全部公司</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>重要性</span>
+              <select id="priority-filter">
+                <option value="all">全部</option>
+                <option value="5">五星</option>
+                <option value="4">四星以上</option>
+                <option value="3">三星以上</option>
+              </select>
+            </label>
+            <button id="reset-filters" class="reset-button" type="button">重置</button>
+          </div>
+          <div class="segmented-row">
+            <div id="status-filter" class="segmented" aria-label="状态筛选">
+              <button class="active" type="button" data-status="active">未结束</button>
+              <button type="button" data-status="window">窗口期</button>
+              <button type="button" data-status="upcoming">未开始</button>
+              <button type="button" data-status="completed">已过</button>
+              <button type="button" data-status="all">全部</button>
+            </div>
+            <div id="horizon-filter" class="segmented" aria-label="日期范围筛选">
+              <button class="active" type="button" data-horizon="all">全年</button>
+              <button type="button" data-horizon="14">14日</button>
+              <button type="button" data-horizon="30">30日</button>
+              <button type="button" data-horizon="q2">Q2</button>
+              <button type="button" data-horizon="q3">Q3</button>
+              <button type="button" data-horizon="q4">Q4</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-label="板块主线">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Sector Themes</p>
+              <h2>板块级催化剂主线</h2>
+            </div>
+          </div>
+          <div id="theme-grid" class="theme-grid"></div>
+        </section>
+
+        <section class="split-section">
+          <div id="conference-panel" class="content-section" aria-label="会议和监管日历">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Meetings And PDUFA</p>
+                <h2>会议与监管窗口</h2>
+              </div>
+            </div>
+            <div id="conference-list" class="conference-list"></div>
+          </div>
+
+          <div id="priority-panel" class="content-section priority-panel" aria-label="优先级总览">
+            <div class="section-heading">
+              <div>
+                <p class="kicker">Priority View</p>
+                <h2>Q2-Q4 高优先级总览</h2>
+              </div>
+            </div>
+            <div id="priority-list" class="priority-list"></div>
+          </div>
+        </section>
+
+        <section class="content-section" aria-label="公司面板">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Company Board</p>
+              <h2>逐公司跟踪</h2>
+            </div>
+          </div>
+          <div id="company-board" class="company-board"></div>
+        </section>
+
+        <section class="content-section timeline-section" aria-label="催化剂时间线">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Live Timeline</p>
+              <h2>关键催化剂时间线</h2>
+            </div>
+            <span id="result-count" class="count-pill">0 个匹配节点</span>
+          </div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </section>
+
+        <section class="content-section risk-section" aria-label="风险提示">
+          <div class="section-heading">
+            <div>
+              <p class="kicker">Risk Watch</p>
+              <h2>风险提示</h2>
+            </div>
+          </div>
+          <div id="risk-list" class="risk-list"></div>
+        </section>
+
+        <div id="load-error" class="load-error" hidden></div>
+      </main>
+    </div>
+
+    <noscript>这个页面需要启用 JavaScript 才能按日期实时更新。</noscript>
+    <script src="./assets/hk_calendar_data.js" defer></script>
+    <script src="./assets/app.js" defer></script>
+  </body>
+</html>
